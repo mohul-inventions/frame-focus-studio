@@ -238,7 +238,7 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
       {/* SCENE A: Full-screen portrait zoom + character-by-character typography + crossfade */}
       <section
         ref={sceneARef}
-        className="relative flex min-h-[115vh] items-center justify-center overflow-hidden bg-[#080808]"
+        className="relative flex min-h-[85svh] items-center justify-center overflow-hidden bg-[#080808] md:min-h-[115vh]"
       >
         <div className="absolute inset-0">
           <img
@@ -259,32 +259,69 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
         </div>
 
         <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-          <p className="mb-6 font-sans text-xs tracking-[0.35em] text-[#C5A46D] uppercase">
+          <p className="mb-5 font-sans text-[11px] tracking-[0.28em] text-[#C5A46D] uppercase sm:mb-6 sm:text-xs sm:tracking-[0.35em]">
             Chapter I · The Quiet Before The Vow
           </p>
-          <h2 className="font-display text-3xl leading-[1.2] text-[#F5F2EC] sm:text-5xl md:text-6xl">
-            {SCENE_A_TEXT.split('').map((char, idx) => (
-              <span key={idx} className="scene-a-char inline-block">
-                {char === ' ' ? '\u00A0' : char}
+          <h2 className="font-display text-[1.85rem] leading-[1.28] text-[#F5F2EC] sm:text-5xl md:text-6xl">
+            {SCENE_A_TEXT.split(' ').map((word, wIdx, arr) => (
+              <span key={wIdx} className="inline-block whitespace-nowrap">
+                {word.split('').map((char, cIdx) => (
+                  <span key={cIdx} className="scene-a-char inline-block">
+                    {char}
+                  </span>
+                ))}
+                {wIdx < arr.length - 1 ? '\u00A0' : ''}
               </span>
             ))}
           </h2>
         </div>
       </section>
 
-      {/* SCENE B: Pinned Masking Background Swap + Independent Foreground Text */}
+      {/* SCENE B: Pinned Masking Background Swap (Desktop) + Clean Stacked Cards (Mobile) */}
       <section
         ref={sceneBRef}
-        className="relative min-h-screen w-full overflow-hidden bg-[#080808]"
+        className="relative w-full overflow-hidden bg-[#080808] md:min-h-screen"
       >
-        <div className="relative h-screen w-full">
+        {/* Mobile stacked chapters */}
+        <div className="space-y-10 px-5 py-16 md:hidden">
+          {SCENE_B_SLIDES.map((slide) => (
+            <article
+              key={slide.index}
+              className="overflow-hidden border border-[#F5F2EC]/10 bg-[#171717]"
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center brightness-[0.8]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-transparent to-transparent" />
+              </div>
+              <div className="p-6">
+                <span className="font-sans text-[10px] tracking-[0.28em] text-[#C5A46D] uppercase">
+                  Chapter II · {slide.index}
+                </span>
+                <h3 className="mt-2 font-display text-2xl leading-tight text-[#F5F2EC]">
+                  {slide.title}
+                </h3>
+                <p className="mt-3 font-sans text-sm leading-relaxed text-[#F5F2EC]/75">
+                  {slide.caption}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Desktop pinned mask reveal */}
+        <div className="relative hidden h-screen w-full md:block">
           {SCENE_B_SLIDES.map((slide, idx) => (
             <div
               key={slide.index}
               className="scene-b-slide absolute inset-0"
               style={{
                 zIndex: idx + 1,
-                clipPath: idx === 0 ? 'inset(0% 0% 0% 0%)' : 'inset(0% 0% 0% 0%)',
+                clipPath: 'inset(0% 0% 0% 0%)',
               }}
             >
               <img
@@ -298,7 +335,7 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
           ))}
 
           {/* Foreground independent text */}
-          <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-6 md:px-12">
+          <div className="relative z-20 mx-auto flex h-full max-w-7xl items-center px-12">
             <div className="relative w-full max-w-xl">
               {SCENE_B_SLIDES.map((slide, idx) => (
                 <div
@@ -310,7 +347,7 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
                   <span className="font-sans text-xs tracking-[0.32em] text-[#C5A46D] uppercase">
                     Chapter II · {slide.index}
                   </span>
-                  <h3 className="mt-4 font-display text-4xl leading-tight text-[#F5F2EC] md:text-6xl">
+                  <h3 className="mt-4 font-display text-6xl leading-tight text-[#F5F2EC]">
                     {slide.title}
                   </h3>
                   <p className="mt-5 font-sans text-base leading-relaxed text-[#F5F2EC]/75">
@@ -326,20 +363,20 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
       {/* SCENE C: Giant Editorial Typography + Interleaved Parallax Photographs */}
       <section
         ref={sceneCRef}
-        className="relative overflow-hidden bg-[#080808] py-32 md:py-48"
+        className="relative overflow-hidden bg-[#080808] py-20 md:py-48"
       >
-        <div className="mx-auto max-w-7xl px-6">
-          <p className="mb-12 font-sans text-xs tracking-[0.35em] text-[#C5A46D] uppercase">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6">
+          <p className="mb-8 font-sans text-[11px] tracking-[0.28em] text-[#C5A46D] uppercase sm:mb-12 sm:text-xs sm:tracking-[0.35em]">
             Chapter III · Visual Poetry
           </p>
 
-          <div className="relative flex flex-col gap-10 md:gap-16">
-            {/* Word 1 + floating photo */}
-            <div className="relative flex items-center">
-              <h2 className="scene-c-word-1 relative z-10 font-display text-[14vw] leading-none tracking-tight text-[#F5F2EC] md:text-[10vw]">
+          <div className="relative flex flex-col gap-8 md:gap-16">
+            {/* Word 1 + photo */}
+            <div className="relative flex flex-col gap-4 md:flex-row md:items-center">
+              <h2 className="scene-c-word-1 relative z-10 font-display text-[12vw] leading-none tracking-tight text-[#F5F2EC] md:text-[10vw]">
                 MOMENTS.
               </h2>
-              <div className="scene-c-photo-fast absolute right-4 -top-8 z-0 h-44 w-36 overflow-hidden border border-[#C5A46D]/25 opacity-80 sm:h-64 sm:w-52 md:right-24">
+              <div className="scene-c-photo-fast relative z-0 aspect-[4/3] w-4/5 self-end overflow-hidden border border-[#C5A46D]/25 opacity-90 md:absolute md:right-24 md:-top-8 md:aspect-auto md:h-64 md:w-52 md:opacity-80">
                 <img
                   src={MEDIA.brideJoy}
                   alt="Joyful South Indian bride"
@@ -349,9 +386,9 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
               </div>
             </div>
 
-            {/* Word 2 + floating photo */}
-            <div className="relative flex items-center justify-end">
-              <div className="scene-c-photo-slow absolute left-2 -top-10 z-0 h-48 w-60 overflow-hidden border border-[#C5A46D]/25 opacity-85 sm:h-64 sm:w-80 md:left-16">
+            {/* Word 2 + photo */}
+            <div className="relative flex flex-col-reverse gap-4 md:flex-row md:items-center md:justify-end">
+              <div className="scene-c-photo-slow relative z-0 aspect-[16/10] w-5/6 self-start overflow-hidden border border-[#C5A46D]/25 opacity-90 md:absolute md:left-16 md:-top-10 md:aspect-auto md:h-64 md:w-80 md:opacity-85">
                 <img
                   src={MEDIA.couple01}
                   alt="Indian wedding couple"
@@ -359,17 +396,17 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
                   className="h-full w-full object-cover"
                 />
               </div>
-              <h2 className="scene-c-word-2 relative z-10 font-display text-[14vw] leading-none italic tracking-tight text-[#C5A46D] md:text-[10vw]">
+              <h2 className="scene-c-word-2 relative z-10 text-right font-display text-[12vw] leading-none italic tracking-tight text-[#C5A46D] md:text-[10vw]">
                 EMOTIONS.
               </h2>
             </div>
 
-            {/* Word 3 + floating photo */}
-            <div className="relative flex items-center">
-              <h2 className="scene-c-word-3 relative z-10 font-display text-[14vw] leading-none tracking-tight text-[#F5F2EC] md:text-[10vw]">
+            {/* Word 3 + photo */}
+            <div className="relative flex flex-col gap-4 md:flex-row md:items-center">
+              <h2 className="scene-c-word-3 relative z-10 font-display text-[12vw] leading-none tracking-tight text-[#F5F2EC] md:text-[10vw]">
                 MEMORIES.
               </h2>
-              <div className="scene-c-photo-fast absolute right-6 -bottom-10 z-20 h-44 w-56 overflow-hidden border border-[#C5A46D]/30 shadow-2xl sm:h-60 sm:w-72 md:right-32">
+              <div className="scene-c-photo-fast relative z-20 aspect-[4/3] w-4/5 self-end overflow-hidden border border-[#C5A46D]/30 shadow-2xl md:absolute md:right-32 md:-bottom-10 md:aspect-auto md:h-60 md:w-72">
                 <img
                   src={MEDIA.maduraiTemple01}
                   alt="Madurai Meenakshi Temple heritage"
@@ -385,11 +422,11 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
       {/* SCENE D: Cinematic Camera Aperture Lens Transition */}
       <section
         ref={sceneDRef}
-        className="relative flex min-h-[90vh] items-center justify-center overflow-hidden bg-[#080808]"
+        className="relative flex min-h-[70svh] items-center justify-center overflow-hidden bg-[#080808] md:min-h-[90vh]"
       >
         <div
           ref={apertureCircleRef}
-          className="relative flex h-[80vh] w-full items-center justify-center overflow-hidden"
+          className="relative flex h-[62svh] w-full items-center justify-center overflow-hidden md:h-[80vh]"
           style={{ clipPath: 'circle(48% at 50% 50%)' }}
         >
           <img
@@ -399,11 +436,11 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
             className="h-full w-full object-cover brightness-[0.55]"
           />
           <div className="absolute inset-0 bg-[#080808]/35" />
-          <div className="relative z-10 px-6 text-center">
-            <span className="font-sans text-xs tracking-[0.35em] text-[#C5A46D] uppercase">
+          <div className="relative z-10 max-w-[17rem] px-4 text-center sm:max-w-xl md:max-w-3xl">
+            <span className="font-sans text-[10px] tracking-[0.28em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.35em]">
               Chapter IV · Through The Iris
             </span>
-            <h3 className="mt-4 font-display text-4xl text-[#F5F2EC] md:text-6xl">
+            <h3 className="mt-3 font-display text-2xl leading-snug text-[#F5F2EC] sm:mt-4 sm:text-4xl md:text-6xl">
               Focus Is How We Honour Truth.
             </h3>
           </div>
@@ -411,7 +448,7 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
 
         {/* Rotating SVG Lens Ring */}
         <svg
-          className="aperture-ring pointer-events-none absolute h-72 w-72 text-[#C5A46D]/50 md:h-[420px] md:w-[420px]"
+          className="aperture-ring pointer-events-none absolute h-56 w-56 text-[#C5A46D]/50 sm:h-72 sm:w-72 md:h-[420px] md:w-[420px]"
           viewBox="0 0 200 200"
           fill="none"
           aria-hidden="true"
@@ -429,27 +466,28 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
       {/* SCENE E: Interactive Horizontal Photographic Gallery */}
       <section
         ref={sceneERef}
-        className="relative overflow-hidden bg-[#080808] py-20 md:flex md:min-h-screen md:flex-col md:justify-center md:py-0"
+        className="relative overflow-hidden bg-[#080808] py-16 md:flex md:min-h-screen md:flex-col md:justify-center md:py-0"
       >
-        <div className="mx-auto mb-10 w-full max-w-7xl px-6 md:px-12">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div className="mx-auto mb-8 w-full max-w-7xl px-5 sm:px-6 md:mb-10 md:px-12">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <span className="font-sans text-xs tracking-[0.35em] text-[#C5A46D] uppercase">
+              <span className="font-sans text-[11px] tracking-[0.28em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.35em]">
                 Chapter V · Exhibition Strip
               </span>
               <h2 className="mt-2 font-display text-3xl text-[#F5F2EC] md:text-5xl">
                 A Moving Contact Sheet
               </h2>
             </div>
-            <p className="font-sans text-xs tracking-[0.22em] text-[#F5F2EC]/60 uppercase">
-              Scroll to traverse · Click any frame to inspect
+            <p className="font-sans text-[11px] tracking-[0.18em] text-[#F5F2EC]/60 uppercase md:text-xs md:tracking-[0.22em]">
+              <span className="md:hidden">Swipe horizontally · Tap any frame</span>
+              <span className="hidden md:inline">Scroll to traverse · Click any frame to inspect</span>
             </p>
           </div>
         </div>
 
         <div
           ref={trackRef}
-          className="flex gap-6 overflow-x-auto px-6 pb-6 md:w-max md:overflow-visible md:px-12 md:pb-0"
+          className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-6 md:w-max md:snap-none md:gap-6 md:overflow-visible md:px-12 md:pb-0"
         >
           {HORIZONTAL_GALLERY.map((photo, idx) => (
             <button
@@ -457,7 +495,7 @@ export const StorytellingScenes: React.FC<StorytellingScenesProps> = ({
               type="button"
               data-cursor="VIEW"
               onClick={() => onOpenLightbox(HORIZONTAL_GALLERY, idx)}
-              className="group relative flex w-[78vw] shrink-0 flex-col text-left sm:w-[46vw] md:w-[34vw] lg:w-[28vw]"
+              className="group relative flex w-[80vw] shrink-0 snap-center flex-col text-left sm:w-[46vw] md:w-[34vw] lg:w-[28vw]"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#F5F2EC]/10 bg-[#171717]">
                 <img

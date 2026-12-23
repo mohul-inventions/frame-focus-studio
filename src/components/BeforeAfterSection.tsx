@@ -34,9 +34,9 @@ export const BeforeAfterSection: React.FC = () => {
   };
 
   return (
-    <section className="relative bg-[#080808] py-28 md:py-40">
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <section className="relative bg-[#080808] py-20 md:py-40">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-12">
+        <div className="mb-10 flex flex-col justify-between gap-4 md:mb-14 md:flex-row md:items-end md:gap-6">
           <div>
             <span className="font-sans text-xs tracking-[0.35em] text-[#C5A46D] uppercase">
               Color Science & Retouching · Example Demo
@@ -64,7 +64,7 @@ export const BeforeAfterSection: React.FC = () => {
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onKeyDown={handleKeyDown}
-          className="relative mx-auto aspect-[16/10] w-full max-w-5xl cursor-ew-resize select-none overflow-hidden border border-[#C5A46D]/25 bg-[#171717] touch-none"
+          className="relative mx-auto aspect-[4/3] w-full max-w-5xl cursor-ew-resize select-none overflow-hidden border border-[#C5A46D]/25 bg-[#171717] touch-none sm:aspect-[16/10]"
         >
           {/* AFTER: Professionally Graded Editorial Image */}
           <img
@@ -90,10 +90,10 @@ export const BeforeAfterSection: React.FC = () => {
           </div>
 
           {/* Labels */}
-          <div className="pointer-events-none absolute top-5 left-5 border border-[#F5F2EC]/25 bg-[#080808]/80 px-3.5 py-1.5 font-sans text-[10px] tracking-[0.22em] text-[#F5F2EC]/80 uppercase backdrop-blur-sm">
+          <div className="pointer-events-none absolute top-3 left-3 border border-[#F5F2EC]/25 bg-[#080808]/80 px-2.5 py-1 font-sans text-[9px] tracking-[0.16em] text-[#F5F2EC]/80 uppercase backdrop-blur-sm sm:top-5 sm:left-5 sm:px-3.5 sm:py-1.5 sm:text-[10px] sm:tracking-[0.22em]">
             Original RAW (Demo)
           </div>
-          <div className="pointer-events-none absolute top-5 right-5 border border-[#C5A46D]/50 bg-[#080808]/80 px-3.5 py-1.5 font-sans text-[10px] tracking-[0.22em] text-[#C5A46D] uppercase backdrop-blur-sm">
+          <div className="pointer-events-none absolute top-3 right-3 border border-[#C5A46D]/50 bg-[#080808]/80 px-2.5 py-1 font-sans text-[9px] tracking-[0.16em] text-[#C5A46D] uppercase backdrop-blur-sm sm:top-5 sm:right-5 sm:px-3.5 sm:py-1.5 sm:text-[10px] sm:tracking-[0.22em]">
             Cinema Graded (Demo)
           </div>
 

@@ -71,11 +71,11 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
     <section
       id="portfolio"
       ref={sectionRef}
-      className="relative bg-[#080808] py-28 md:py-40"
+      className="relative bg-[#080808] py-20 md:py-40"
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-12">
         {/* Header & Filter Bar */}
-        <div className="mb-14 flex flex-col justify-between gap-8 border-b border-[#F5F2EC]/10 pb-10 lg:flex-row lg:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#F5F2EC]/10 pb-8 md:mb-14 md:pb-10 lg:flex-row lg:items-end lg:gap-8">
           <div>
             <span className="font-sans text-xs tracking-[0.35em] text-[#C5A46D] uppercase">
               Selected Works · 2024 – 2026
@@ -107,8 +107,8 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
           </div>
         </div>
 
-        {/* Overlapping Editorial Masonry Grid */}
-        <div className="columns-1 gap-8 space-y-8 sm:columns-2 lg:columns-3">
+        {/* Editorial Portfolio Grid */}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {filtered.map((photo, idx) => (
             <button
               key={photo.id}
@@ -117,17 +117,11 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
               onClick={() => onOpenLightbox(filtered, idx)}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
-              className="portfolio-item group relative block w-full break-inside-avoid overflow-hidden border border-[#F5F2EC]/10 bg-[#171717] text-left transition-transform duration-300 ease-out"
+              className={`portfolio-item group relative flex flex-col overflow-hidden border border-[#F5F2EC]/10 bg-[#171717] text-left transition-transform duration-300 ease-out ${
+                idx % 3 === 1 ? 'lg:translate-y-6' : ''
+              }`}
             >
-              <div
-                className={`relative w-full overflow-hidden ${
-                  photo.aspect === 'portrait'
-                    ? 'aspect-[3/4]'
-                    : photo.aspect === 'square'
-                      ? 'aspect-square'
-                      : 'aspect-[4/3]'
-                }`}
-              >
+              <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <img
                   src={photo.url}
                   alt={photo.title}
@@ -137,11 +131,11 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/15 to-transparent opacity-80 transition-opacity group-hover:opacity-95" />
               </div>
 
-              <div className="relative z-10 -mt-20 p-6">
-                <span className="font-sans text-[10px] tracking-[0.26em] text-[#C5A46D] uppercase">
+              <div className="relative z-10 -mt-20 p-5 sm:p-6">
+                <span className="block font-sans text-[10px] tracking-[0.22em] text-[#C5A46D] uppercase sm:tracking-[0.26em]">
                   {photo.category.replace(' Photography', '')} · {photo.location}
                 </span>
-                <h3 className="mt-1.5 font-display text-2xl text-[#F5F2EC] transition-colors group-hover:text-[#C5A46D]">
+                <h3 className="mt-1.5 font-display text-xl text-[#F5F2EC] transition-colors group-hover:text-[#C5A46D] sm:text-2xl">
                   {photo.title}
                 </h3>
                 <p className="mt-1 font-sans text-xs text-[#F5F2EC]/65">

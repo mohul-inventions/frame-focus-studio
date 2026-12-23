@@ -33,8 +33,8 @@ export const ClientExperience: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative bg-[#080808] py-28 md:py-40">
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
+    <section id="contact" className="relative bg-[#080808] py-20 md:py-40">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-12">
         {/* Heading & Quick Actions */}
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -257,13 +257,13 @@ export const ClientExperience: React.FC = () => {
                     />
                   </div>
 
-                  <div className="sm:col-span-2 flex items-center justify-between pt-2">
+                  <div className="flex flex-col items-stretch justify-between gap-4 pt-2 sm:col-span-2 sm:flex-row sm:items-center">
                     <span className="font-sans text-xs text-[#F5F2EC]/50">
                       Private consultation · Response within 24 hrs
                     </span>
                     <MagneticButton
                       type="submit"
-                      className="inline-flex items-center gap-2 border border-[#C5A46D] bg-[#C5A46D] px-7 py-3.5 font-sans text-xs font-medium tracking-[0.22em] text-[#080808] uppercase transition hover:bg-[#d6b782]"
+                      className="inline-flex w-full items-center justify-center gap-2 border border-[#C5A46D] bg-[#C5A46D] px-7 py-3.5 font-sans text-xs font-medium tracking-[0.22em] text-[#080808] uppercase transition hover:bg-[#d6b782] sm:w-auto"
                     >
                       <span>Request Dates</span>
                       <Send className="h-3.5 w-3.5" />

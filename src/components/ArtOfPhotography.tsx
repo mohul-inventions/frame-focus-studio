@@ -85,7 +85,7 @@ export const ArtOfPhotography: React.FC = () => {
     <section
       id="craft"
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden bg-[#171717] py-24 lg:flex lg:items-center lg:py-0"
+      className="relative overflow-hidden bg-[#171717] py-20 lg:flex lg:min-h-screen lg:items-center lg:py-0"
     >
       {/* Dynamic Lighting Wash */}
       <div
@@ -116,21 +116,21 @@ export const ArtOfPhotography: React.FC = () => {
             </video>
 
             {/* Layered Camera Craft Inset */}
-            <div className="absolute right-4 bottom-4 left-4 flex items-center gap-4 border border-[#F5F2EC]/15 bg-[#080808]/85 p-4 backdrop-blur-md">
+            <div className="absolute right-3 bottom-3 left-3 flex items-center gap-3 border border-[#F5F2EC]/15 bg-[#080808]/88 p-3 backdrop-blur-md sm:right-4 sm:bottom-4 sm:left-4 sm:gap-4 sm:p-4">
               <img
                 src={current.image}
                 alt={current.gear}
                 loading="lazy"
-                className="h-16 w-20 shrink-0 object-cover border border-[#C5A46D]/30"
+                className="h-12 w-14 shrink-0 border border-[#C5A46D]/30 object-cover sm:h-16 sm:w-20"
               />
               <div className="min-w-0">
-                <span className="block font-sans text-[10px] tracking-[0.26em] text-[#C5A46D] uppercase">
+                <span className="block font-sans text-[9px] tracking-[0.22em] text-[#C5A46D] uppercase sm:text-[10px] sm:tracking-[0.26em]">
                   Active Rig · {current.step}
                 </span>
-                <p className="truncate font-display text-lg text-[#F5F2EC]">
+                <p className="truncate font-display text-base text-[#F5F2EC] sm:text-lg">
                   {current.gear}
                 </p>
-                <p className="truncate font-sans text-xs text-[#F5F2EC]/60">
+                <p className="truncate font-sans text-[11px] text-[#F5F2EC]/60 sm:text-xs">
                   {current.lighting}
                 </p>
               </div>

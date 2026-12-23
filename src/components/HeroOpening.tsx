@@ -91,7 +91,7 @@ export const HeroOpening: React.FC = () => {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#080808]"
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#080808]"
     >
       {/* Cinematic Portrait / Wedding Video Layer */}
       <div
@@ -147,30 +147,30 @@ export const HeroOpening: React.FC = () => {
       {/* Hero Editorial Content */}
       <div
         ref={contentRef}
-        className="relative z-20 mx-auto flex max-w-6xl flex-col items-center px-6 pt-20 text-center"
+        className="relative z-20 mx-auto flex max-w-6xl flex-col items-center px-5 pt-24 pb-12 text-center sm:px-6 sm:pt-20 sm:pb-0"
       >
-        <div className="hero-brand-reveal mb-8 flex items-center gap-4">
-          <span className="h-[1px] w-10 bg-[#C5A46D]/60" />
-          <span className="font-sans text-xs tracking-[0.38em] text-[#C5A46D] uppercase">
+        <div className="hero-brand-reveal mb-6 flex items-center gap-3 sm:mb-8 sm:gap-4">
+          <span className="h-[1px] w-5 bg-[#C5A46D]/60 sm:w-10" />
+          <span className="font-sans text-[10px] tracking-[0.24em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.38em]">
             FRAME / FOCUS · TAMIL NADU
           </span>
-          <span className="h-[1px] w-10 bg-[#C5A46D]/60" />
+          <span className="h-[1px] w-5 bg-[#C5A46D]/60 sm:w-10" />
         </div>
 
-        <h1 className="hero-line-reveal font-display text-4xl leading-[1.06] font-normal tracking-[-0.01em] text-[#F5F2EC] sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+        <h1 className="hero-line-reveal font-display text-[1.95rem] leading-[1.12] font-normal tracking-[-0.01em] text-[#F5F2EC] sm:text-5xl md:text-7xl lg:text-[5.25rem]">
           WE DON&apos;T JUST TAKE PHOTOGRAPHS.
           <span className="mt-2 block italic text-[#C5A46D]">
             WE CAPTURE FEELINGS.
           </span>
         </h1>
 
-        <p className="hero-line-reveal mt-8 max-w-xl font-sans text-sm leading-relaxed tracking-[0.14em] text-[#F5F2EC]/75 uppercase md:text-base">
+        <p className="hero-line-reveal mt-6 max-w-md font-sans text-xs leading-relaxed tracking-[0.14em] text-[#F5F2EC]/75 uppercase sm:mt-8 sm:max-w-xl sm:text-sm md:text-base">
           Stories frozen in time. Emotions beyond the frame.
         </p>
 
         <a
           href="#storytelling"
-          className="hero-explore group mt-14 inline-flex flex-col items-center gap-3 text-[#F5F2EC]/70 transition-colors hover:text-[#C5A46D]"
+          className="hero-explore group mt-10 inline-flex flex-col items-center gap-3 text-[#F5F2EC]/70 transition-colors hover:text-[#C5A46D] sm:mt-14"
         >
           <span className="font-sans text-[11px] tracking-[0.32em] uppercase">
             Explore Our World

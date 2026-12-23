@@ -117,7 +117,7 @@ export const ShowreelSection: React.FC = () => {
       <div
         ref={videoBoxRef}
         data-cursor="PLAY"
-        className="relative mx-auto aspect-[16/9] max-h-[82vh] w-full overflow-hidden bg-[#080808]"
+        className="relative mx-auto aspect-[4/3] max-h-[82vh] w-full overflow-hidden bg-[#080808] sm:aspect-[16/9]"
       >
         <video
           key={current.id}
@@ -134,18 +134,18 @@ export const ShowreelSection: React.FC = () => {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/60" />
 
         {/* Overlay Reel Title */}
-        <div className="pointer-events-none absolute bottom-8 left-6 z-10 md:bottom-12 md:left-12">
-          <span className="font-sans text-xs tracking-[0.28em] text-[#C5A46D] uppercase">
+        <div className="pointer-events-none absolute right-5 bottom-5 left-5 z-10 sm:bottom-8 sm:left-6 md:bottom-12 md:left-12">
+          <span className="font-sans text-[10px] tracking-[0.24em] text-[#C5A46D] uppercase sm:text-xs sm:tracking-[0.28em]">
             {current.label}
           </span>
-          <h3 className="mt-2 font-display text-3xl text-[#F5F2EC] md:text-5xl">
+          <h3 className="mt-1.5 font-display text-2xl text-[#F5F2EC] sm:mt-2 sm:text-3xl md:text-5xl">
             {current.title}
           </h3>
         </div>
       </div>
 
       {/* Reel Chapter Switcher */}
-      <div className="mx-auto mt-8 grid max-w-7xl grid-cols-2 gap-3 px-6 md:grid-cols-4 md:px-12">
+      <div className="mx-auto mt-6 grid max-w-7xl grid-cols-1 gap-3 px-5 sm:mt-8 sm:grid-cols-2 sm:px-6 md:grid-cols-4 md:px-12">
         {REELS.map((reel, idx) => {
           const active = idx === activeIndex;
           return (

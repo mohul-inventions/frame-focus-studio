@@ -61,7 +61,7 @@ export const GrandExit: React.FC = () => {
   return (
     <footer
       ref={sectionRef}
-      className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#080808] pt-32 pb-10"
+      className="relative flex min-h-[85svh] flex-col justify-between overflow-hidden bg-[#080808] pt-24 pb-10 md:min-h-screen md:pt-32"
     >
       {/* Floating Photographs Drifting Into Darkness */}
       <div
@@ -92,7 +92,7 @@ export const GrandExit: React.FC = () => {
         <span className="font-sans text-xs tracking-[0.4em] text-[#C5A46D] uppercase">
           Fin · Frame / Focus
         </span>
-        <h2 className="mt-6 font-display text-4xl leading-[1.08] text-[#F5F2EC] sm:text-6xl md:text-7xl">
+        <h2 className="mt-6 font-display text-3xl leading-[1.12] text-[#F5F2EC] sm:text-6xl md:text-7xl">
           YOUR MOMENTS DESERVE TO BE{' '}
           <span className="italic text-[#C5A46D]">REMEMBERED.</span>
         </h2>

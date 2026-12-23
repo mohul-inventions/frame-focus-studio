@@ -59,11 +59,11 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
     <section
       id="collections"
       ref={sectionRef}
-      className="relative bg-[#080808] py-28 md:py-40"
+      className="relative bg-[#080808] py-20 md:py-40"
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-12">
         {/* Section Header */}
-        <div className="mb-20 flex flex-col justify-between gap-8 border-b border-[#C5A46D]/20 pb-12 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-[#C5A46D]/20 pb-10 md:mb-20 md:flex-row md:items-end md:gap-8 md:pb-12">
           <div>
             <span className="font-sans text-xs tracking-[0.35em] text-[#C5A46D] uppercase">
               Curated Disciplines · Tamil Nadu
@@ -121,25 +121,25 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
                   <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-[#080808] via-[#080808]/20 to-transparent" />
 
                   {/* Top Index & Location Pill */}
-                  <div className="absolute top-5 right-5 left-5 z-30 flex items-center justify-between">
-                    <span className="font-sans text-xs tracking-[0.28em] text-[#C5A46D]">
+                  <div className="absolute top-4 right-4 left-4 z-30 flex items-center justify-between gap-2 sm:top-5 sm:right-5 sm:left-5">
+                    <span className="font-sans text-xs tracking-[0.24em] text-[#C5A46D] sm:tracking-[0.28em]">
                       {cat.index}
                     </span>
-                    <span className="border border-[#F5F2EC]/20 bg-[#080808]/75 px-3 py-1 font-sans text-[10px] tracking-[0.2em] text-[#F5F2EC]/80 uppercase backdrop-blur-sm transition-colors group-hover:border-[#C5A46D]/60">
+                    <span className="max-w-[75%] truncate border border-[#F5F2EC]/20 bg-[#080808]/75 px-2.5 py-1 font-sans text-[9px] tracking-[0.16em] text-[#F5F2EC]/80 uppercase backdrop-blur-sm transition-colors group-hover:border-[#C5A46D]/60 sm:px-3 sm:text-[10px] sm:tracking-[0.2em]">
                       {cat.location}
                     </span>
                   </div>
 
                   {/* Bottom Overlay Content */}
-                  <div className="absolute right-6 bottom-6 left-6 z-30">
-                    <p className="font-sans text-[11px] tracking-[0.24em] text-[#C5A46D] uppercase transition-transform duration-500 group-hover:-translate-y-1">
+                  <div className="absolute right-4 bottom-4 left-4 z-30 sm:right-6 sm:bottom-6 sm:left-6">
+                    <p className="font-sans text-[10px] tracking-[0.2em] text-[#C5A46D] uppercase transition-transform duration-500 group-hover:-translate-y-1 sm:text-[11px] sm:tracking-[0.24em]">
                       {cat.tagline}
                     </p>
-                    <div className="mt-2 flex items-end justify-between gap-4">
-                      <h3 className="font-display text-3xl text-[#F5F2EC] transition-transform duration-500 group-hover:-translate-y-1 sm:text-4xl">
+                    <div className="mt-1.5 flex items-end justify-between gap-3 sm:mt-2 sm:gap-4">
+                      <h3 className="font-display text-2xl leading-tight text-[#F5F2EC] transition-transform duration-500 group-hover:-translate-y-1 sm:text-4xl">
                         {cat.title}
                       </h3>
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#C5A46D]/50 text-[#C5A46D] transition-all duration-300 group-hover:bg-[#C5A46D] group-hover:text-[#080808]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#C5A46D]/50 text-[#C5A46D] transition-all duration-300 group-hover:bg-[#C5A46D] group-hover:text-[#080808] sm:h-10 sm:w-10">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
